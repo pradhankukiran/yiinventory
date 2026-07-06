@@ -12,6 +12,12 @@ The app starts with:
 YII_ENV=prod YII_DEBUG=0 php yii serve 0.0.0.0 --port=${PORT:-8080} --docroot=@app/web
 ```
 
+Migrations run before each deploy:
+
+```sh
+YII_ENV=prod YII_DEBUG=0 php yii migrate/up --interactive=0
+```
+
 ## Database
 
 For local development, Yii uses SQLite at `runtime/yiinventory.sqlite`.
