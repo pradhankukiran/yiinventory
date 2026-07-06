@@ -20,7 +20,7 @@ $sources = [
 <div class="site-index">
     <section class="app-hero">
         <div class="row align-items-center">
-            <div class="col-lg-7">
+            <div class="col-lg-8">
                 <p class="app-eyebrow">Yii commerce catalog operations</p>
                 <h1>Multi-source product ingestion for local inventory.</h1>
                 <p class="app-hero-copy">
@@ -32,7 +32,7 @@ $sources = [
                     <?= Html::a('Review inventory', ['/catalog/inventory/index'], ['class' => 'btn btn-outline-secondary btn-lg']) ?>
                 </div>
             </div>
-            <div class="col-lg-5">
+            <div class="col-lg-4">
                 <div class="import-panel">
                     <div class="import-panel-header">
                         <span>Lookup</span>
