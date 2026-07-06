@@ -23,7 +23,7 @@ final class CatalogPersistenceService
                 throw new RuntimeException('Unable to save imported product.');
             }
 
-            $listing = $product->listing;
+            $listing = $product->listingRecord();
 
             if (!$listing instanceof InventoryListing) {
                 $listing = InventoryListing::createForProduct($product);

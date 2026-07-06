@@ -13,20 +13,20 @@ use yii\db\Migration;
 
 final class InventoryListingFormTest extends Unit
 {
-    private Migration $migration;
+    private Migration $_migration;
 
     protected function _before(): void
     {
         require_once Yii::getAlias('@app/migrations/m260707_030000_create_catalog_tables.php');
 
-        $this->migration = new \m260707_030000_create_catalog_tables();
-        $this->migration->db = Yii::$app->db;
-        $this->migration->safeUp();
+        $this->_migration = new \m260707_030000_create_catalog_tables();
+        $this->_migration->db = Yii::$app->db;
+        $this->_migration->safeUp();
     }
 
     protected function _after(): void
     {
-        $this->migration->safeDown();
+        $this->_migration->safeDown();
     }
 
     public function testItAppliesSellerFieldsToListing(): void

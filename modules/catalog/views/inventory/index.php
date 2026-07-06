@@ -49,12 +49,13 @@ $statusLabels = InventoryListing::statusLabels();
                     </thead>
                     <tbody>
                         <?php foreach ($listings as $listing): ?>
+                            <?php $product = $listing->productRecord(); ?>
                             <tr>
                                 <td>
                                     <strong><?= Html::encode($listing->local_title) ?></strong>
                                     <span><?= Html::encode($listing->sku) ?></span>
                                 </td>
-                                <td><?= Html::encode($listing->product?->source_label ?? 'Unknown') ?></td>
+                                <td><?= Html::encode($product === null ? 'Unknown' : $product->source_label) ?></td>
                                 <td><?= Html::encode($listing->currency) ?> <?= Html::encode($listing->priceDollars()) ?></td>
                                 <td><?= Html::encode((string) $listing->stock_quantity) ?></td>
                                 <td><span class="badge badge-secondary"><?= Html::encode($statusLabels[$listing->status] ?? $listing->status) ?></span></td>

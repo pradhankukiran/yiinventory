@@ -6,7 +6,9 @@ parameters:
         - commands
         - controllers
         - mail
+        - migrations
         - models
+        - modules
         - widgets
         - tests/Acceptance
         - tests/Functional

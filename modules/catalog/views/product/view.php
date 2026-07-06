@@ -5,7 +5,7 @@
 
 use yii\helpers\Html;
 
-$product = $listing->product;
+$product = $listing->productRecord();
 $this->title = $listing->seo_title ?: $listing->local_title;
 $this->params['meta_description'] = $listing->seo_description ?: $listing->local_description;
 ?>
@@ -22,7 +22,7 @@ $this->params['meta_description'] = $listing->seo_description ?: $listing->local
                 </div>
             </div>
             <div class="col-md-7">
-                <p class="app-eyebrow"><?= Html::encode($product?->source_label ?? 'Imported product') ?></p>
+                <p class="app-eyebrow"><?= Html::encode($product === null ? 'Imported product' : $product->source_label) ?></p>
                 <h1><?= Html::encode($listing->local_title) ?></h1>
                 <p class="public-description"><?= Html::encode($listing->local_description ?: $product?->description ?: '') ?></p>
                 <div class="public-price"><?= Html::encode($listing->currency) ?> <?= Html::encode($listing->priceDollars()) ?></div>

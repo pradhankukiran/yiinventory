@@ -98,6 +98,13 @@ class InventoryListing extends ActiveRecord
         return $this->hasOne(CatalogProduct::class, ['id' => 'catalog_product_id']);
     }
 
+    public function productRecord(): ?CatalogProduct
+    {
+        $product = $this->getProduct()->one();
+
+        return $product instanceof CatalogProduct ? $product : null;
+    }
+
     public function publish(): void
     {
         $this->status = self::STATUS_PUBLISHED;

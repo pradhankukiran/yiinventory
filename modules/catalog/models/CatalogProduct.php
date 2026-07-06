@@ -78,6 +78,13 @@ class CatalogProduct extends ActiveRecord
         return $this->hasOne(InventoryListing::class, ['catalog_product_id' => 'id']);
     }
 
+    public function listingRecord(): ?InventoryListing
+    {
+        $listing = $this->getListing()->one();
+
+        return $listing instanceof InventoryListing ? $listing : null;
+    }
+
     public function decodedAttributes(): array
     {
         if ($this->attributes_json === null || $this->attributes_json === '') {

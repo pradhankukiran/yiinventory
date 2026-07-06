@@ -11,7 +11,7 @@ use yii\helpers\Html;
 $this->title = 'Edit Listing';
 $this->params['breadcrumbs'][] = ['label' => 'Inventory', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $listing->sku;
-$product = $listing->product;
+$product = $listing->productRecord();
 ?>
 <div class="inventory-update">
     <section class="workspace-section">
@@ -35,13 +35,13 @@ $product = $listing->product;
                     </div>
                     <dl>
                         <dt>Imported name</dt>
-                        <dd><?= Html::encode($product?->name ?? 'Unknown') ?></dd>
+                        <dd><?= Html::encode($product === null ? 'Unknown' : $product->name) ?></dd>
                         <dt>Brand / author</dt>
-                        <dd><?= Html::encode($product?->brand ?? 'Unknown') ?></dd>
+                        <dd><?= Html::encode($product === null ? 'Unknown' : $product->brand) ?></dd>
                         <dt>Source</dt>
-                        <dd><?= Html::encode($product?->source_label ?? 'Unknown') ?></dd>
+                        <dd><?= Html::encode($product === null ? 'Unknown' : $product->source_label) ?></dd>
                         <dt>Identifier</dt>
-                        <dd><?= Html::encode($product?->identifier ?? '') ?></dd>
+                        <dd><?= Html::encode($product === null ? '' : $product->identifier) ?></dd>
                     </dl>
                 </div>
             </div>
