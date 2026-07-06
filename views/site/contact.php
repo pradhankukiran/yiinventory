@@ -1,11 +1,11 @@
 <?php
 
 /** @var yii\web\View $this */
-/** @var yii\bootstrap5\ActiveForm $form */
+/** @var yii\bootstrap4\ActiveForm $form */
 /** @var app\models\ContactForm $model */
 
-use yii\bootstrap5\ActiveForm;
-use yii\bootstrap5\Html;
+use yii\bootstrap4\ActiveForm;
+use yii\helpers\Html;
 use yii\captcha\Captcha;
 
 $this->title = 'Contact us';
@@ -15,16 +15,16 @@ $this->params['meta_keywords'] = 'yii, yii2, contact, support, feedback';
 $htmlIcon = <<<HTML
 {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
 HTML;
-$labelOptions = ['class' => 'form-label fw-semibold small'];
+$labelOptions = ['class' => 'font-weight-bold small'];
 ?>
 <?php if (Yii::$app->session->hasFlash('success')): ?>
 
 <div class="site-contact-success d-flex align-items-center justify-content-center text-center">
     <div class="site-contact-success-content mx-auto">
-        <h1 class="display-6 fw-semibold mb-3">Message sent</h1>
+        <h1 class="display-4 font-weight-bold mb-3">Message sent</h1>
 
         <?php if (YII_DEBUG && Yii::$app->mailer->useFileTransport): ?>
-            <p class="text-body-tertiary small mb-4">
+            <p class="text-muted small mb-4">
                 Development mode: email saved under
                 <code><?= Yii::getAlias(Yii::$app->mailer->fileTransportPath) ?></code>
             </p>
@@ -42,7 +42,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
 
 <div class="site-contact d-flex align-items-center justify-content-center py-5">
     <div class="card border-0 overflow-hidden login-split-card login-split-card-wide">
-        <div class="row g-0">
+        <div class="row no-gutters">
 
             <!-- Brand panel -->
             <div class="col-md-4 d-none d-md-flex login-brand-panel text-white">
@@ -58,7 +58,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         ) ?>
                     </div>
                     <div>
-                        <h2 class="fw-bold mb-3 login-brand-title">
+                        <h2 class="font-weight-bold mb-3 login-brand-title">
                             Get In<br>Touch
                         </h2>
                         <p class="opacity-75 mb-0 login-brand-text">
@@ -82,8 +82,8 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 ],
                             ) ?>
                         </div>
-                        <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
-                        <p class="text-body-secondary small">Fill out the form below and we will get back to you</p>
+                        <h1 class="h3 font-weight-bold mb-1"><?= Html::encode($this->title) ?></h1>
+                        <p class="text-muted small">Fill out the form below and we will get back to you</p>
                     </div>
 
                     <?php $form = ActiveForm::begin(['id' => 'contact-form']); ?>
@@ -135,19 +135,19 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         ])->textarea()->label('Message', $labelOptions) ?>
                     </div>
 
-                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                    <div class="captcha-actions">
                         <?= $form->field($model, 'verifyCode', [
                             'enableLabel' => false,
                             'options' => ['class' => ''],
                             'inputOptions' => ['aria-label' => 'Verification code'],
                         ])->widget(Captcha::class, [
-                            'template' => '<div class="d-flex align-items-center gap-2">{image}{input}</div>',
+                            'template' => '<div class="captcha-inline">{image}{input}</div>',
                         ]) ?>
 
                         <?= Html::submitButton(
                             'Submit',
                             [
-                                'class' => 'btn login-btn text-white px-4 ms-auto',
+                                'class' => 'btn login-btn text-white px-4 ml-auto',
                                 'name' => 'contact-button',
                             ],
                         ) ?>

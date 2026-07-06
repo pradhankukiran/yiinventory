@@ -4,204 +4,110 @@
 
 use yii\helpers\Html;
 
-$this->title = 'My Yii Application';
-$this->params['meta_description'] = 'A high-performance PHP framework best for developing web applications. Fast, secure, and professional.';
-$this->params['meta_keywords'] = 'yii, yii2, php, framework, web application, high-performance';
+$this->title = 'Yiinventory';
+$this->params['meta_description'] = 'Yiinventory imports public product data and turns it into local commerce inventory.';
+$this->params['meta_keywords'] = 'yii, yii2, inventory, catalog, product ingestion, ecommerce';
+
+$sources = [
+    ['name' => 'Open Food Facts', 'kind' => 'Food', 'status' => 'Ready'],
+    ['name' => 'Open Products Facts', 'kind' => 'General goods', 'status' => 'Ready'],
+    ['name' => 'Open Beauty Facts', 'kind' => 'Cosmetics', 'status' => 'Ready'],
+    ['name' => 'Open Pet Food Facts', 'kind' => 'Pet food', 'status' => 'Ready'],
+    ['name' => 'UPCitemdb', 'kind' => 'UPC fallback', 'status' => 'Planned'],
+    ['name' => 'Open Library', 'kind' => 'Books', 'status' => 'Ready'],
+];
 ?>
 <div class="site-index">
-
-    <!-- Hero banner with Yii gradient -->
-    <div class="hero-banner text-white rounded-4 p-5 mb-4 position-relative overflow-hidden">
-        <?= Html::img(Yii::getAlias('@web/images/yii3_full_white_for_dark.svg'), [
-            'alt' => '',
-            'class' => 'd-none d-lg-block position-absolute hero-logo',
-        ]) ?>
-        <div class="position-relative">
-            <h1 class="display-5 fw-bold mb-3">Build with Yii Framework</h1>
-            <p class="lead opacity-75 mb-4 hero-lead">
-                A high-performance PHP framework best for developing web applications.
-                Fast, secure, and professional.
-            </p>
-            <div class="d-flex gap-2 flex-wrap">
-                <?= Html::a(
-                    'Get Started',
-                    'https://www.yiiframework.com/doc/guide/2.0/en/start-installation',
-                    [
-                        'class' => 'btn btn-light btn-lg fw-semibold px-4',
-                        'rel' => 'noopener',
-                        'target' => '_blank',
-                    ],
-                ) ?>
-                <?= Html::a(
-                    'API Reference',
-                    'https://www.yiiframework.com/doc/api/2.0',
-                    [
-                        'class' => 'btn btn-outline-light btn-lg px-4',
-                        'rel' => 'noopener',
-                        'target' => '_blank',
-                    ],
-                ) ?>
+    <section class="app-hero">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <p class="app-eyebrow">Yii commerce catalog operations</p>
+                <h1>Multi-source product ingestion for local inventory.</h1>
+                <p class="app-hero-copy">
+                    Yiinventory lets sellers import product facts from public catalogs, normalize the data,
+                    add local stock and pricing, then publish clean inventory listings.
+                </p>
+                <div class="app-hero-actions">
+                    <?= Html::a('Start an import', ['site/about'], ['class' => 'btn btn-primary btn-lg']) ?>
+                    <?= Html::a('Review inventory', ['site/contact'], ['class' => 'btn btn-outline-secondary btn-lg']) ?>
+                </div>
             </div>
-        </div>
-    </div>
-
-    <!-- Extensions grid -->
-    <div class="row g-3">
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 extension-card">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-3">
-                        <span class="extension-icon" aria-hidden="true">&#128270;</span>
-                        <h3 class="h6 fw-bold mb-0 ms-2">yii2-debug</h3>
+            <div class="col-lg-5">
+                <div class="import-panel">
+                    <div class="import-panel-header">
+                        <span>Lookup</span>
+                        <span class="badge badge-success">normalized</span>
                     </div>
-                    <p class="text-body-secondary small mb-0">
-                        Debug toolbar and debugger for Yii2. Inspect logs, database queries,
-                        request data, and application performance in real time.
-                    </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <?= Html::a(
-                        'Learn more &raquo;',
-                        'https://www.yiiframework.com/extension/yiisoft/yii2-debug',
-                        [
-                            'class' => 'btn btn-sm btn-outline-secondary',
-                            'rel' => 'noopener',
-                            'target' => '_blank',
-                        ],
-                    ) ?>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 extension-card">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-3">
-                        <span class="extension-icon" aria-hidden="true">&#9881;</span>
-                        <h3 class="h6 fw-bold mb-0 ms-2">yii2-gii</h3>
+                    <div class="lookup-box">
+                        <span class="lookup-label">Barcode / ISBN</span>
+                        <strong>3017624010701</strong>
                     </div>
-                    <p class="text-body-secondary small mb-0">
-                        Automatic code generator for models, controllers, CRUD, forms, and modules.
-                        Boost your productivity with scaffolding.
-                    </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <?= Html::a(
-                        'Learn more &raquo;',
-                        'https://www.yiiframework.com/extension/yiisoft/yii2-gii',
-                        [
-                            'class' => 'btn btn-sm btn-outline-secondary',
-                            'rel' => 'noopener',
-                            'target' => '_blank',
-                        ],
-                    ) ?>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 extension-card">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-3">
-                        <span class="extension-icon" aria-hidden="true">&#128203;</span>
-                        <h3 class="h6 fw-bold mb-0 ms-2">yii2-queue</h3>
+                    <div class="lookup-flow">
+                        <span>API sources</span>
+                        <span>Clean product record</span>
+                        <span>Sellable local listing</span>
                     </div>
-                    <p class="text-body-secondary small mb-0">
-                        Asynchronous job queue with support for DB, Redis, AMQP, Beanstalk,
-                        and SQS drivers. Run background tasks with ease.
-                    </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <?= Html::a(
-                        'Learn more &raquo;',
-                        'https://www.yiiframework.com/extension/yiisoft/yii2-queue',
-                        [
-                            'class' => 'btn btn-sm btn-outline-secondary',
-                            'rel' => 'noopener',
-                            'target' => '_blank',
-                        ],
-                    ) ?>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 extension-card">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-3">
-                        <span class="extension-icon" aria-hidden="true">&#9889;</span>
-                        <h3 class="h6 fw-bold mb-0 ms-2">yii2-redis</h3>
-                    </div>
-                    <p class="text-body-secondary small mb-0">
-                        Redis integration providing cache, session, and ActiveRecord support.
-                        Leverage in-memory storage for blazing-fast data access.
-                    </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <?= Html::a(
-                        'Learn more &raquo;',
-                        'https://www.yiiframework.com/extension/yiisoft/yii2-redis',
-                        [
-                            'class' => 'btn btn-sm btn-outline-secondary',
-                            'rel' => 'noopener',
-                            'target' => '_blank',
-                        ],
-                    ) ?>
-                </div>
+    <section class="row metric-row">
+        <div class="col-md-4">
+            <div class="metric-tile">
+                <span class="metric-label">Source adapters</span>
+                <strong>6</strong>
+                <span>Food, products, beauty, pets, UPC, books</span>
             </div>
         </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 extension-card">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-3">
-                        <span class="extension-icon" aria-hidden="true">&#128269;</span>
-                        <h3 class="h6 fw-bold mb-0 ms-2">yii2-elasticsearch</h3>
-                    </div>
-                    <p class="text-body-secondary small mb-0">
-                        Elasticsearch integration with ActiveRecord and query builder.
-                        Add powerful full-text search capabilities to your application.
-                    </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <?= Html::a(
-                        'Learn more &raquo;',
-                        'https://www.yiiframework.com/extension/yiisoft/yii2-elasticsearch',
-                        [
-                            'class' => 'btn btn-sm btn-outline-secondary',
-                            'rel' => 'noopener',
-                            'target' => '_blank',
-                        ],
-                    ) ?>
-                </div>
+        <div class="col-md-4">
+            <div class="metric-tile">
+                <span class="metric-label">Workflow</span>
+                <strong>Import -> Enrich -> Publish</strong>
+                <span>Seller and admin review states</span>
             </div>
         </div>
-
-        <div class="col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 extension-card">
-                <div class="card-body">
-                    <div class="d-flex align-items-center mb-3">
-                        <span class="extension-icon" aria-hidden="true">&#9993;</span>
-                        <h3 class="h6 fw-bold mb-0 ms-2">yii2-symfonymailer</h3>
-                    </div>
-                    <p class="text-body-secondary small mb-0">
-                        Email sending integration powered by Symfony Mailer.
-                        Compose and deliver rich HTML emails with attachments and templates.
-                    </p>
-                </div>
-                <div class="card-footer bg-transparent border-0 pt-0">
-                    <?= Html::a(
-                        'Learn more &raquo;',
-                        'https://github.com/yiisoft/yii2-symfonymailer',
-                        [
-                            'class' => 'btn btn-sm btn-outline-secondary',
-                            'rel' => 'noopener',
-                            'target' => '_blank',
-                        ],
-                    ) ?>
-                </div>
+        <div class="col-md-4">
+            <div class="metric-tile">
+                <span class="metric-label">Stack</span>
+                <strong>Yii 2 + Bootstrap 4</strong>
+                <span>Server-rendered, deployable on Railway</span>
             </div>
         </div>
-    </div>
+    </section>
 
+    <section class="workspace-section">
+        <div class="section-heading">
+            <div>
+                <p class="app-eyebrow">Public source coverage</p>
+                <h2>One catalog model over messy product APIs.</h2>
+            </div>
+            <span class="text-muted">Phase 1 shell</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover source-table">
+                <thead>
+                    <tr>
+                        <th>Source</th>
+                        <th>Best for</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($sources as $source): ?>
+                        <tr>
+                            <td><?= Html::encode($source['name']) ?></td>
+                            <td><?= Html::encode($source['kind']) ?></td>
+                            <td>
+                                <span class="badge <?= $source['status'] === 'Ready' ? 'badge-success' : 'badge-secondary' ?>">
+                                    <?= Html::encode($source['status']) ?>
+                                </span>
+                            </td>
+                        </tr>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </div>

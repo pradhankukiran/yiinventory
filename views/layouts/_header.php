@@ -4,21 +4,21 @@ declare(strict_types=1);
 
 /** @var yii\web\View $this */
 
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
+use yii\bootstrap4\Nav;
+use yii\bootstrap4\NavBar;
 use yii\helpers\Html;
 
 $items = [
     [
-        'label' => 'Home',
+        'label' => 'Dashboard',
         'url' => ['/site/index'],
     ],
     [
-        'label' => 'About',
+        'label' => 'Imports',
         'url' => ['/site/about'],
     ],
     [
-        'label' => 'Contact',
+        'label' => 'Inventory',
         'url' => ['/site/contact'],
     ],
     [
@@ -43,22 +43,14 @@ $items = [
         [
             'brandLabel' => Yii::$app->name,
             'brandUrl' => Yii::$app->homeUrl,
-            'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top']
+            'options' => ['class' => 'navbar-expand-md navbar-dark app-navbar fixed-top']
         ],
     ) ?>
     <?= Nav::widget(
         [
-            'options' => ['class' => 'navbar-nav me-auto'],
+            'options' => ['class' => 'navbar-nav mr-auto'],
             'encodeLabels' => false,
             'items' => $items,
-        ],
-    ) ?>
-    <?= Html::button(
-        '&#127769;',
-        [
-            'id' => 'theme-toggle',
-            'class' => 'btn btn-link nav-link fs-5',
-            'aria-label' => 'Switch to dark mode',
         ],
     ) ?>
     <?php NavBar::end() ?>

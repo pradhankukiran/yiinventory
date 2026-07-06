@@ -1,12 +1,12 @@
 <?php
 
 /** @var yii\web\View $this */
-/** @var yii\bootstrap5\ActiveForm $form */
+/** @var yii\bootstrap4\ActiveForm $form */
 
 /** @var app\models\LoginForm $model */
 
-use yii\bootstrap5\ActiveForm;
-use yii\bootstrap5\Html;
+use yii\bootstrap4\ActiveForm;
+use yii\helpers\Html;
 
 $this->title = 'Login to your account';
 $this->params['breadcrumbs'][] = $this->title;
@@ -15,11 +15,11 @@ $this->params['meta_keywords'] = 'yii, yii2, login, sign in, authentication';
 $htmlIcon = <<<HTML
 {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
 HTML;
-$labelOptions = ['class' => 'form-label fw-semibold small'];
+$labelOptions = ['class' => 'font-weight-bold small'];
 ?>
 <div class="site-login d-flex align-items-center justify-content-center py-5">
     <div class="card border-0 overflow-hidden login-split-card">
-        <div class="row g-0">
+        <div class="row no-gutters">
 
             <!-- Brand panel -->
             <div class="col-md-5 d-none d-md-flex login-brand-panel text-white">
@@ -35,7 +35,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         ) ?>
                     </div>
                     <div>
-                        <h2 class="fw-bold mb-3 login-brand-title">
+                        <h2 class="font-weight-bold mb-3 login-brand-title">
                             Welcome<br>Back
                         </h2>
                         <p class="opacity-75 mb-0 login-brand-text">
@@ -60,8 +60,8 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 ],
                             ) ?>
                         </div>
-                        <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
-                        <p class="text-body-secondary small">Enter your credentials to continue</p>
+                        <h1 class="h3 font-weight-bold mb-1"><?= Html::encode($this->title) ?></h1>
+                        <p class="text-muted small">Enter your credentials to continue</p>
                     </div>
 
                     <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
@@ -93,11 +93,11 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         <?= $form->field($model, 'rememberMe')->checkbox() ?>
                     </div>
 
-                    <div class="d-grid">
+                    <div>
                         <?= Html::submitButton(
                             'Login',
                             [
-                                'class' => 'btn login-btn btn-lg rounded-3 text-white',
+                                'class' => 'btn login-btn btn-lg btn-block text-white',
                                 'name' => 'login-button',
                             ],
                         ) ?>
@@ -105,7 +105,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
 
                     <?php ActiveForm::end(); ?>
 
-                    <div class="text-body-secondary text-center mt-3 small">
+                    <div class="text-muted text-center mt-3 small">
                         You may login with <strong>admin/admin</strong> or <strong>demo/demo</strong>.<br>
                         To modify the username/password, check <code>app\models\User::$users</code>.
                     </div>
