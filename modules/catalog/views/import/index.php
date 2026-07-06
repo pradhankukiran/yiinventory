@@ -91,6 +91,13 @@ foreach ($adapters as $adapter) {
                                     <dt>Description</dt>
                                     <dd><?= Html::encode($result->description ?? 'No description returned') ?></dd>
                                 </dl>
+                                <?= Html::beginForm([
+                                    'save',
+                                    'source' => $result->sourceKey,
+                                    'identifier' => $result->identifier,
+                                ], 'post') ?>
+                                    <?= Html::submitButton('Save as draft listing', ['class' => 'btn btn-sm btn-primary']) ?>
+                                <?= Html::endForm() ?>
                             </div>
                         </article>
                     </div>
