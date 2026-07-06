@@ -30,11 +30,6 @@ body {
     padding-right: 28px;
 }
 
-.app-footer {
-    background: #ffffff;
-    border-top: 1px solid #d9e0e7;
-}
-
 .not-set {
     color: #c0362c;
     font-style: italic;
