@@ -56,6 +56,11 @@ $config = [
         ],
         */
     ],
+    'modules' => [
+        'catalog' => [
+            'class' => \app\modules\catalog\Module::class,
+        ],
+    ],
     'params' => $params,
 ];
 

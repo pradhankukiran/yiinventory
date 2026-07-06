@@ -15,7 +15,7 @@ $items = [
     ],
     [
         'label' => 'Imports',
-        'url' => ['/site/about'],
+        'url' => ['/catalog/import/index'],
     ],
     [
         'label' => 'Inventory',

@@ -28,7 +28,7 @@ $sources = [
                     add local stock and pricing, then publish clean inventory listings.
                 </p>
                 <div class="app-hero-actions">
-                    <?= Html::a('Start an import', ['site/about'], ['class' => 'btn btn-primary btn-lg']) ?>
+                    <?= Html::a('Start an import', ['/catalog/import/index'], ['class' => 'btn btn-primary btn-lg']) ?>
                     <?= Html::a('Review inventory', ['site/contact'], ['class' => 'btn btn-outline-secondary btn-lg']) ?>
                 </div>
             </div>

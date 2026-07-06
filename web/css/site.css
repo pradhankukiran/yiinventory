@@ -242,6 +242,76 @@ body {
     gap: 8px;
 }
 
+.lookup-submit {
+    align-self: flex-end;
+}
+
+.empty-state {
+    background: #f8fafc;
+    border: 1px dashed #cbd5df;
+    border-radius: 8px;
+    color: #667085;
+    padding: 22px;
+}
+
+.result-card {
+    background: #ffffff;
+    border: 1px solid #d9e0e7;
+    border-radius: 8px;
+    display: flex;
+    height: 100%;
+    overflow: hidden;
+}
+
+.result-media {
+    align-items: center;
+    background: #f8fafc;
+    color: #98a2b3;
+    display: flex;
+    flex: 0 0 132px;
+    justify-content: center;
+    min-height: 160px;
+}
+
+.result-media img {
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    width: 100%;
+}
+
+.result-body {
+    min-width: 0;
+    padding: 16px;
+}
+
+.result-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.result-body h3 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+}
+
+.result-body dl {
+    margin-bottom: 0;
+}
+
+.result-body dt {
+    color: #667085;
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.result-body dd {
+    margin-bottom: 10px;
+}
+
 @media (max-width: 767.98px) {
     .app-hero {
         padding: 24px;
