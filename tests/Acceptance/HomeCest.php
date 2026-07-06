@@ -14,9 +14,10 @@ final class HomeCest
         $I->amOnPage(Url::toRoute('/site/index'));
         $I->see(\Yii::$app->name);
 
-        $I->seeLink('About');
-        $I->click('About');
+        $I->see('Multi-source product ingestion');
+        $I->seeLink('Imports');
+        $I->click('Imports');
 
-        $I->see('This is the About page.');
+        $I->see('Import a barcode or ISBN.', 'h1');
     }
 }

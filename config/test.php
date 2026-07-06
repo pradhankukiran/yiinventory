@@ -8,6 +8,7 @@ $db = require __DIR__ . '/test_db.php';
  */
 return [
     'id' => 'basic-tests',
+    'name' => 'Yiinventory',
     'basePath' => dirname(__DIR__),
     'bootstrap' => [
         \app\tests\Support\MailerBootstrap::class,
@@ -43,6 +44,11 @@ return [
                 'domain' => 'localhost',
             ],
             */
+        ],
+    ],
+    'modules' => [
+        'catalog' => [
+            'class' => \app\modules\catalog\Module::class,
         ],
     ],
     'params' => $params,
