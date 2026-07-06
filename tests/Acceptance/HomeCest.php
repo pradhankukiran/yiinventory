@@ -14,10 +14,8 @@ final class HomeCest
         $I->amOnPage(Url::toRoute('/site/index'));
         $I->see(\Yii::$app->name);
 
-        $I->see('Multi-source product ingestion');
-        $I->seeLink('Imports');
-        $I->click('Imports');
-
-        $I->see('Import a barcode or ISBN.', 'h1');
+        $I->see('Import products and manage inventory.', 'h1');
+        $I->see('Barcode or ISBN');
+        $I->see('Inventory');
     }
 }

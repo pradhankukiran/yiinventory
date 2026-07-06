@@ -11,7 +11,7 @@ final class AboutCest
 {
     public function ensureThatAboutWorks(AcceptanceTester $I): void
     {
-        $I->amOnPage(Url::toRoute('/catalog/import/index'));
-        $I->see('Import a barcode or ISBN.', 'h1');
+        $I->amOnPage(Url::toRoute('/site/index'));
+        $I->see('Barcode or ISBN');
     }
 }

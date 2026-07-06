@@ -6,34 +6,10 @@ declare(strict_types=1);
 
 use yii\bootstrap4\Nav;
 use yii\bootstrap4\NavBar;
-use yii\helpers\Html;
-
 $items = [
     [
         'label' => 'Dashboard',
         'url' => ['/site/index'],
-    ],
-    [
-        'label' => 'Imports',
-        'url' => ['/catalog/import/index'],
-    ],
-    [
-        'label' => 'Inventory',
-        'url' => ['/catalog/inventory/index'],
-    ],
-    [
-        'label' => 'Login',
-        'url' => ['/site/login'],
-        'visible' => Yii::$app->user->isGuest,
-    ],
-    [
-        'label' => 'Logout (' . Html::encode(Yii::$app->user->identity?->username ?? '') . ')',
-        'url' => ['/site/logout'],
-        'linkOptions' => [
-            'data-method' => 'post',
-            'class' => 'nav-link logout',
-        ],
-        'visible' => !Yii::$app->user->isGuest,
     ],
 ];
 

@@ -29,10 +29,6 @@ $config = [
         'cache' => [
             'class' => \yii\caching\FileCache::class,
         ],
-        'user' => [
-            'identityClass' => \app\models\User::class,
-            'enableAutoLogin' => true,
-        ],
         'errorHandler' => [
             'errorAction' => 'site/error',
         ],

@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 namespace app\modules\catalog\controllers;
 
-use app\modules\catalog\adapters\OpenFactsAdapter;
-use app\modules\catalog\adapters\OpenLibraryAdapter;
-use app\modules\catalog\adapters\UpcItemDbAdapter;
 use app\modules\catalog\models\CatalogImportEvent;
 use app\modules\catalog\models\CatalogLookupForm;
 use app\modules\catalog\services\CatalogPersistenceService;
 use app\modules\catalog\services\CatalogLookupService;
-use GuzzleHttp\Client;
+use app\modules\catalog\services\CatalogLookupServiceFactory;
 use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -54,20 +51,11 @@ class ImportController extends Controller
         CatalogImportEvent::record($identifier, $source, 'saved', 1, 'Saved as listing ' . $listing->sku);
         Yii::$app->session->setFlash('success', 'Imported product saved as draft inventory item ' . $listing->sku . '.');
 
-        return $this->redirect(['/catalog/inventory/update', 'id' => $listing->id]);
+        return $this->redirect(['/site/index']);
     }
 
     private function lookupService(): CatalogLookupService
     {
-        $client = new Client();
-
-        return new CatalogLookupService([
-            new OpenFactsAdapter($client, 'open-food-facts', 'Open Food Facts', 'https://world.openfoodfacts.org'),
-            new OpenFactsAdapter($client, 'open-products-facts', 'Open Products Facts', 'https://world.openproductsfacts.org'),
-            new OpenFactsAdapter($client, 'open-beauty-facts', 'Open Beauty Facts', 'https://world.openbeautyfacts.org'),
-            new OpenFactsAdapter($client, 'open-pet-food-facts', 'Open Pet Food Facts', 'https://world.openpetfoodfacts.org'),
-            new UpcItemDbAdapter($client),
-            new OpenLibraryAdapter($client),
-        ]);
+        return (new CatalogLookupServiceFactory())->create();
     }
 }
