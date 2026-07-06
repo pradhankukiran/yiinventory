@@ -312,6 +312,130 @@ body {
     margin-bottom: 10px;
 }
 
+.status-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.status-tabs a {
+    border: 1px solid #d9e0e7;
+    border-radius: 999px;
+    color: #344054;
+    padding: 7px 12px;
+}
+
+.status-tabs a.active,
+.status-tabs a:hover {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.inventory-table td {
+    vertical-align: middle;
+}
+
+.inventory-table td strong,
+.inventory-table td span {
+    display: block;
+}
+
+.inventory-table td span {
+    color: #667085;
+    font-size: .82rem;
+}
+
+.source-summary {
+    background: #f8fafc;
+    border: 1px solid #d9e0e7;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.source-summary dl {
+    margin: 0;
+    padding: 16px;
+}
+
+.source-summary dt,
+.public-facts dt {
+    color: #667085;
+    font-size: .72rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.source-summary dd,
+.public-facts dd {
+    margin-bottom: 12px;
+}
+
+.checkbox-column {
+    padding-top: 32px;
+}
+
+.form-actions,
+.workflow-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.workflow-actions {
+    border-top: 1px solid #e5eaf0;
+    margin-top: 22px;
+    padding-top: 18px;
+}
+
+.workflow-actions form {
+    margin: 0;
+}
+
+.product-hero {
+    background: #ffffff;
+    border: 1px solid #d9e0e7;
+    border-radius: 8px;
+    padding: 28px;
+}
+
+.public-product-media {
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #d9e0e7;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    min-height: 360px;
+}
+
+.public-product-media img {
+    max-height: 340px;
+    max-width: 100%;
+    object-fit: contain;
+    padding: 18px;
+}
+
+.product-hero h1 {
+    font-size: 2.1rem;
+    font-weight: 750;
+    line-height: 1.15;
+}
+
+.public-description {
+    color: #4b5563;
+    line-height: 1.65;
+}
+
+.public-price {
+    color: #0f766e;
+    font-size: 1.6rem;
+    font-weight: 750;
+    margin: 16px 0;
+}
+
 @media (max-width: 767.98px) {
     .app-hero {
         padding: 24px;

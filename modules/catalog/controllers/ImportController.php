@@ -54,10 +54,7 @@ class ImportController extends Controller
         CatalogImportEvent::record($identifier, $source, 'saved', 1, 'Saved as listing ' . $listing->sku);
         Yii::$app->session->setFlash('success', 'Imported product saved as draft inventory item ' . $listing->sku . '.');
 
-        return $this->redirect(['index', (new CatalogLookupForm())->formName() => [
-            'identifier' => $identifier,
-            'source' => $source,
-        ]]);
+        return $this->redirect(['/catalog/inventory/update', 'id' => $listing->id]);
     }
 
     private function lookupService(): CatalogLookupService

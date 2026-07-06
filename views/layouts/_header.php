@@ -19,7 +19,7 @@ $items = [
     ],
     [
         'label' => 'Inventory',
-        'url' => ['/site/contact'],
+        'url' => ['/catalog/inventory/index'],
     ],
     [
         'label' => 'Login',

@@ -29,7 +29,7 @@ $sources = [
                 </p>
                 <div class="app-hero-actions">
                     <?= Html::a('Start an import', ['/catalog/import/index'], ['class' => 'btn btn-primary btn-lg']) ?>
-                    <?= Html::a('Review inventory', ['site/contact'], ['class' => 'btn btn-outline-secondary btn-lg']) ?>
+                    <?= Html::a('Review inventory', ['/catalog/inventory/index'], ['class' => 'btn btn-outline-secondary btn-lg']) ?>
                 </div>
             </div>
             <div class="col-lg-5">
