@@ -11,6 +11,10 @@ $items = [
         'label' => 'Dashboard',
         'url' => ['/site/index'],
     ],
+    [
+        'label' => 'Inventory',
+        'url' => ['/catalog/inventory/index'],
+    ],
 ];
 
 ?>

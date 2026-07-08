@@ -4,7 +4,7 @@
     "builder": "RAILPACK"
   },
   "deploy": {
-    "preDeployCommand": "YII_ENV=prod YII_DEBUG=0 php yii migrate/up --interactive=0",
+    "preDeployCommand": "YII_ENV=prod YII_DEBUG=0 php yii migrate/up --interactive=0 && YII_ENV=prod YII_DEBUG=0 php yii seed",
     "startCommand": "YII_ENV=prod YII_DEBUG=0 php yii serve 0.0.0.0 --port=${PORT:-8080} --docroot=@app/web",
     "healthcheckPath": "/",
     "healthcheckTimeout": 100,
